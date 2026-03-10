@@ -1,1 +1,38 @@
-GET http://127.0.0.1:8000/soma/%7Bnumero_id%7D?a=5&b=5 HTTP/1.1
+### Variáveis de Ambiente
+@base_url = http://127.0.0.1:8000
+
+### Teste da API
+GET {{base_url}}/ HTTP/1.1
+Accept: application/json
+
+
+### Criar série
+POST {{base_url}}/serie HTTP/1.1
+Content-Type: application/json
+
+{
+    "titulo": "Rick and Morty",
+    "descricao": "Avô e neto em altas aventuras",
+    "ano_lancamento": 2013
+}
+
+
+### Listar séries
+GET {{base_url}}/serie HTTP/1.1
+Accept: application/json
+
+
+### Deletar série
+DELETE {{base_url}}/serie/delete?id=1 HTTP/1.1
+Accept: application/json
+
+
+### Atualizar série
+PUT {{base_url}}/serie/update/1 HTTP/1.1
+Content-Type: application/json
+
+{
+    "titulo": "Rick and Morty Updated",
+    "descricao": "Nova descrição",
+    "ano_lancamento": 2014
+}
